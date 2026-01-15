@@ -1,0 +1,60 @@
+"use client";
+
+import { useState } from "react";
+import { contactInfo } from "@/data/contact";
+
+export default function Contact() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="fixed right-4 md:right-10 bottom-10 flex flex-col items-end z-[99999]">
+      {open ? (
+        <div className="mb-3 bg-zinc-800 border border-zinc-700/60 rounded-2xl p-4 shadow-xl">
+          <p className="text-zinc-100 font-bold text-sm mb-4">Let&apos;s talk</p>
+          <a
+            href={`mailto:${contactInfo.email}`}
+            className="block text-zinc-400 text-sm hover:text-cyan-500 transition duration-150 mb-2"
+          >
+            {contactInfo.email}
+          </a>
+          <a
+            href={contactInfo.twitter}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-zinc-400 text-sm hover:text-cyan-500 transition duration-150 mb-2"
+          >
+            Twitter
+          </a>
+          <a
+            href={contactInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-zinc-400 text-sm hover:text-cyan-500 transition duration-150"
+          >
+            GitHub
+          </a>
+        </div>
+      ) : null}
+      <button
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label="Contact"
+        className="bg-zinc-700 w-14 h-14 rounded-full flex items-center justify-center hover:scale-105 hover:shadow-xl transition duration-200 shadow-lg"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth="1.5"
+          stroke="currentColor"
+          className="w-6 h-6 text-zinc-100"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.068.157 2.148.279 3.238.364.466.037.893.281 1.153.671L12 21l2.652-3.978c.26-.39.687-.634 1.153-.67 1.09-.086 2.17-.208 3.238-.365 1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"
+          />
+        </svg>
+      </button>
+    </div>
+  );
+}
