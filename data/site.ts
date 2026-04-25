@@ -17,7 +17,7 @@ export type SiteConfig = {
 };
 
 export const siteConfig: SiteConfig = {
-  name: "Tyler Durden",
+  name: "Aina",
   avatar: "/images/avatar.jpg",
   tagline: "I'm a software engineer that rarely",
   highlight: "writes code.",
