@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Devpro | Portfolio Template",
-  description: "A portfolio template for developers and designers.",
+  title: "Aina Rakotoarilala | Fullstack Developer",
+  description: "Fullstack developer specializing in creating modern web applications.",
 };
 
 export default function RootLayout({
