@@ -7,7 +7,7 @@ import { AiOutlineTwitter, AiOutlineLinkedin, AiOutlineGithub } from "react-icon
 const socials = [
   { icon: AiOutlineTwitter, href: "https://twitter.com/mannupaaji" },
   { icon: AiOutlineLinkedin, href: "https://www.linkedin.com/in/manuarora28/" },
-  { icon: AiOutlineGithub, href: "https://github.com/manuarora700" },
+  { icon: AiOutlineGithub, href: "https://github.com/Rakotoarilala51" },
 ];
 
 const timeline: TimelineItem[] = [
