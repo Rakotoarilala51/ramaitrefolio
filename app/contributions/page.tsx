@@ -1,5 +1,5 @@
 import Container from "@/components/Container";
-import LatestRepos from "@/components/LatestRepos";
+import OpenSourceContributions from "@/components/OpenSourceContributions";
 
 export default function ContributionsPage() {
   return (
@@ -10,15 +10,15 @@ export default function ContributionsPage() {
           <span className="text-cyan-500">Open Source World</span>
         </h1>
         <p className="text-zinc-400 text-sm md:text-base max-w-2xl mt-8 md:leading-loose tracking-wide">
-          A place where you can witness my caffeinated coding adventures and see
-          just how much coffee it takes to fuel my commits. from my first &quot;Hello
-          World&quot; to my latest breakthrough, and everything in between.
+          Contributions I&apos;ve made to third-party open source projects —
+          from pull requests to merged features in community-maintained
+          repositories.
         </p>
       </div>
-      <LatestRepos />
+      <OpenSourceContributions />
       <div className="flex justify-center relative z-[70]">
         <a
-          href="https://github.com/manuarora700"
+          href="https://github.com/Rakotoarilala51"
           target="__blank"
           className="text-zinc-200 border border-zinc-600 bg-zinc-900 px-8 py-2 rounded-lg hover:border-zinc-700 hover:bg-zinc-800/[0.8] transition duration-200"
         >
