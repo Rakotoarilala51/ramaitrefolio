@@ -1,5 +1,9 @@
 import {
+  TbBrandGolang,
+  TbBrandJavascript,
   TbBrandNextjs,
+  TbBrandNodejs,
+  TbBrandPython,
   TbBrandReact,
   TbBrandTailwind,
   TbBrandTypescript,
@@ -11,4 +15,8 @@ export const stack: Record<string, IconType> = {
   React: TbBrandReact,
   Tailwind: TbBrandTailwind,
   TypeScript: TbBrandTypescript,
+  Go: TbBrandGolang,
+  Python: TbBrandPython,
+  JavaScript: TbBrandJavascript,
+  "Node.js": TbBrandNodejs,
 };
