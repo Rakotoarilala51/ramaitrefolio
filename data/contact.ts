@@ -7,5 +7,5 @@ export type ContactInfo = {
 export const contactInfo: ContactInfo = {
   email: "hello@devpro.com",
   twitter: "https://twitter.com/mannupaaji",
-  github: "https://github.com/manuarora700",
+  github: "https://github.com/Rakotoarilala51",
 };
