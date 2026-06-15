@@ -8,43 +8,75 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Algochurn",
+    title: "TalentLens",
     description:
-      "A web app that allows users to practice for front-end and UI interviews.",
-    href: "https://algochurn.com",
-    image: "/images/projects/algochurn.png",
-    stack: ["Next.js", "Tailwind", "TypeScript", "React"],
+      "AI-powered career copilot that analyzes CVs, matches job offers and prepares tailored interview questions.",
+    href: "https://github.com/Rakotoarilala51/TalentLens",
+    image: "/images/projects/talentlens.png",
+    stack: ["TypeScript", "Next.js", "React", "Tailwind"],
   },
   {
-    title: "Aceternity",
+    title: "Eni-Editor",
     description:
-      "A web design and development agency that gets the job done. Somehow.",
-    href: "https://aceternity.com",
-    image: "/images/projects/aceternity.png",
-    stack: ["Next.js", "Tailwind", "TypeScript", "React"],
+      "In-browser code editor built with Next.js and Monaco to practice algorithms and solve problems.",
+    href: "https://github.com/Rakotoarilala51/Eni-Editor",
+    image: "/images/projects/enieditor.png",
+    stack: ["TypeScript", "Next.js", "React"],
   },
   {
-    title: "Tailwind Master Kit",
+    title: "rin",
     description:
-      "Buy premium tailwind components and templates for your next project.",
-    href: "https://tailwindmasterkit.com",
-    image: "/images/projects/tailwindmasterkit.png",
-    stack: ["Next.js", "Tailwind", "TypeScript", "React"],
+      "REST Interface Nexus — a lightweight Go library for cleaner RESTful HTTP requests with reusable clients, resources and routing.",
+    href: "https://github.com/Rakotoarilala51/rin",
+    image: "/images/projects/rin.png",
+    stack: ["Go"],
   },
   {
-    title: "Box Shadows",
+    title: "forkyou",
     description:
-      "Copy and paste beautiful box shadows that stand out for your next project.",
-    href: "https://manuarora.in/boxshadows",
-    image: "/images/projects/boxshadows.png",
-    stack: ["Next.js", "Tailwind", "TypeScript", "React"],
+      "CLI tool to fork GitHub repositories and create pull requests from the terminal.",
+    href: "https://github.com/Rakotoarilala51/forkyou",
+    image: "/images/projects/forkyou.png",
+    stack: ["Go"],
   },
   {
-    title: "PlaceholderTech",
+    title: "TrustMeBro",
     description:
-      "Your one-stop shop for web app needs tailored to your requirements.",
-    href: "https://placeholdertech.in",
-    image: "/images/projects/placeholdertech.png",
-    stack: ["Next.js", "Tailwind", "TypeScript", "React"],
+      "AI-powered news reader in Python with a local vector database (ChromaDB) for semantic search.",
+    href: "https://github.com/Rakotoarilala51/TrustMeBro",
+    image: "/images/projects/trustmebro.png",
+    stack: ["Python"],
+  },
+  {
+    title: "AirDropn't",
+    description:
+      "Peer-to-peer file transfer in Python — an AirDrop alternative with automatic peer discovery.",
+    href: "https://github.com/Rakotoarilala51/AirDropn-t",
+    image: "/images/projects/airdropnt.png",
+    stack: ["Python"],
+  },
+  {
+    title: "chatApp",
+    description:
+      "Full-stack real-time chat with Express, Prisma, PostgreSQL, JWT auth and Socket.io.",
+    href: "https://github.com/Rakotoarilala51/chatApp",
+    image: "/images/projects/chatapp.png",
+    stack: ["JavaScript", "Node.js"],
+  },
+  {
+    title: "geocall",
+    description:
+      "Real-time WebSocket server built with Express and Socket.io for instant messaging.",
+    href: "https://github.com/Rakotoarilala51/geocall",
+    image: "/images/projects/geocall.png",
+    stack: ["JavaScript", "Node.js"],
+  },
+  {
+    title: "MrLarbin",
+    description:
+      "AI assistant interface with a Python backend, built with React, Redux and Tailwind.",
+    href: "https://github.com/Rakotoarilala51/MrLarbin",
+    image: "/images/projects/mrlarbin.png",
+    stack: ["JavaScript", "React", "Tailwind"],
   },
 ];
