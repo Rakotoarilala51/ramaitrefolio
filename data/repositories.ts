@@ -8,71 +8,74 @@ export type Repository = {
 
 export const repositories: Repository[] = [
   {
-    name: "simple-developer-portfolio-website",
+    name: "TalentLens",
     description:
-      "✈️ A simple portfolio for developers to showcase their skills and projects. Blog and tutorial at fre...",
-    href: "https://github.com/manuarora700/simple-developer-portfolio-website",
-    stars: 440,
-    forks: 185,
-  },
-  {
-    name: "manuaroradotin",
-    description: "🙌🏻 Personal website built of Manu",
-    href: "https://github.com/manuarora700/manuaroradotin",
-    stars: 134,
-    forks: 41,
-  },
-  {
-    name: "free-for-dev",
-    description:
-      "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev",
-    href: "https://github.com/manuarora700/free-for-dev",
-    stars: 6,
-    forks: 0,
-  },
-  {
-    name: "typehero",
-    description:
-      "Connect, collaborate, and grow with a community of TypeScript developers",
-    href: "https://github.com/manuarora700/typehero",
+      "AI-powered career copilot that analyzes CVs, matches job offers and prepares tailored interview questions.",
+    href: "https://github.com/Rakotoarilala51/TalentLens",
     stars: 3,
     forks: 0,
   },
   {
-    name: "react-code-editor",
+    name: "Gestion-des-notes",
     description:
-      "💻 Build your own code editor that compiles and runs 40+ programming languages.",
-    href: "https://github.com/manuarora700/react-code-editor",
-    stars: 386,
-    forks: 120,
-  },
-  {
-    name: "music-streaming-project",
-    description:
-      "🎶 A music streaming website (like spotify) built using PHP, HTML/CSS, AJAX, JS, jQuery, JSON, mySQL...",
-    href: "https://github.com/manuarora700/music-streaming-project",
-    stars: 65,
-    forks: 43,
-  },
-  {
-    name: "sidefolio",
-    description: "🧑‍💻 Source code for Sidefolio",
-    href: "https://github.com/manuarora700/sidefolio",
-    stars: 181,
-    forks: 76,
-  },
-  {
-    name: "youtube-brainrot",
-    description: "⚡ Code for all the demos on my YT channel, check branches.",
-    href: "https://github.com/manuarora700/youtube-brainrot",
-    stars: 14,
+      "Application de gestion des notes scolaires avec génération de bulletins, construite en C++/Qt.",
+    href: "https://github.com/Rakotoarilala51/Gestion-des-notes",
+    stars: 3,
     forks: 0,
   },
   {
-    name: "youtube-brainrot-v2",
-    description: "",
-    href: "https://github.com/manuarora700/youtube-brainrot-v2",
-    stars: 11,
+    name: "rin",
+    description:
+      "REST Interface Nexus — a lightweight Go library for making RESTful HTTP requests easily and cleanly, perfect for DevOps tools, CLIs and microservices.",
+    href: "https://github.com/Rakotoarilala51/rin",
+    stars: 2,
+    forks: 2,
+  },
+  {
+    name: "AirDropn-t",
+    description:
+      "Peer-to-peer file transfer in Python — an AirDrop alternative with automatic peer discovery.",
+    href: "https://github.com/Rakotoarilala51/AirDropn-t",
+    stars: 2,
+    forks: 0,
+  },
+  {
+    name: "forkyou",
+    description:
+      "A simple CLI tool to fork GitHub repositories and create pull requests from the terminal.",
+    href: "https://github.com/Rakotoarilala51/forkyou",
+    stars: 1,
     forks: 1,
+  },
+  {
+    name: "Markdown-Parser",
+    description: "A Markdown parser written in Rust.",
+    href: "https://github.com/Rakotoarilala51/Markdown-Parser",
+    stars: 1,
+    forks: 0,
+  },
+  {
+    name: "chatApp",
+    description:
+      "Full-stack real-time chat with Express, Prisma, PostgreSQL, JWT auth and Socket.io.",
+    href: "https://github.com/Rakotoarilala51/chatApp",
+    stars: 1,
+    forks: 0,
+  },
+  {
+    name: "MrLarbin",
+    description:
+      "AI assistant interface with a Python backend, built with React, Redux and Tailwind.",
+    href: "https://github.com/Rakotoarilala51/MrLarbin",
+    stars: 1,
+    forks: 0,
+  },
+  {
+    name: "Eni-Editor",
+    description:
+      "In-browser code editor built with Next.js and Monaco to practice algorithms and solve problems.",
+    href: "https://github.com/Rakotoarilala51/Eni-Editor",
+    stars: 1,
+    forks: 0,
   },
 ];
