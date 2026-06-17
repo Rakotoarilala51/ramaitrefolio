@@ -11,5 +11,5 @@ export const socials: Social[] = [
     href: "https://www.linkedin.com/in/manuarora28/",
     icon: "linkedin",
   },
-  { label: "GitHub", href: "https://github.com/manuarora700", icon: "github" },
+  { label: "GitHub", href: "https://github.com/Rakotoarilala51", icon: "github" },
 ];
