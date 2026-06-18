@@ -9,14 +9,14 @@ export type WorkExperience = {
 
 export const workExperience: WorkExperience[] = [
   {
-    title: "Senior Software Engineer",
-    company: "Apple",
-    location: "Cupertino, CA",
-    period: "Jan 2021 - Jun 2021",
-    logo: "/images/logos/apple.png",
+    title: "Software Engineer Intern",
+    company: "Akata Goavana",
+    location: "Fianarantsoa, Madagascar",
+    period: "Sep 2025 - Aug 2026",
+    logo: "/images/logos/akata.png",
     bullets: [
-      "Worked on the Apple Music team",
-      "Increased the revenue of the company from $80 billion to $1 Trillion",
+      "Worked on the Akata Goavana team",
+      "Developed a mobile application for managing personal finances",
       "Built a new feature that allowed users to listen to music while they were sleeping",
     ],
   },
@@ -24,7 +24,7 @@ export const workExperience: WorkExperience[] = [
     title: "Staff Software Engineer",
     company: "Google",
     location: "Mountain View, CA",
-    period: "Jul 2021 - Dec 2022",
+    period: "Sep 2025 - Aug 2026",
     logo: "/images/logos/google.png",
     bullets: [
       "Led the frontend infrastructure team for Google Meet",
