@@ -22,10 +22,10 @@ export default function OpenSourceContributions() {
             <div className="relative z-50 flex flex-col justify-between h-full">
               <div>
                 <h2 className="text-base text-zinc-100 font-bold group-hover:text-cyan-500 transition duration-200">
-                  {contribution.prTitle}
+                  {contribution.repo}
                 </h2>
                 <p className="text-zinc-500 text-xs font-medium mt-3 tracking-wide">
-                  {contribution.repo}
+                  {contribution.prTitle}
                 </p>
                 <p className="text-zinc-400 font-normal text-sm leading-loose mt-4 tracking-wide">
                   {contribution.description}
