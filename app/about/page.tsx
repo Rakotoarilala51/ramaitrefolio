@@ -12,51 +12,51 @@ const socials = [
 
 const timeline: TimelineItem[] = [
   {
-    year: 2023,
+    year: 2026,
     items: [
-      "Building a new startup, this time it's going to be a big one",
-      "Started writing blogs as a daily habit. Won the nobel prize for literature",
-      "My brother went on to pursue a career in music, he's now a famous singer",
+      "Master 1 in Computer Science — ENI (2023 - present)",
+      "Specializing in advanced software engineering and algorithms",
+      "Competing in algorithmic tournaments and contributing to open source",
     ],
   },
   {
-    year: 2022,
+    year: 2025,
     items: [
-      "Bought a new M2 chip macbook pro wow this is crazy!",
-      "Broke the chip as soon as I got it, had to buy a new one",
-      "Bought a new M2 chip macbook pro and started living on the streets.",
+      "Bachelor's Degree in Computer Science — ENI",
+      "Focused on programming, data structures and databases",
+      "Built web apps, ML models and CLI tools along the way",
+    ],
+  },
+  {
+    year: 2023,
+    items: [
+      "Bachelor's Degree in Finance, Accounting and Audit — CENTMAD (2020-2023)",
+      "Built a solid foundation in accounting, finance and auditing",
+      "Developed strong analytical and problem-solving skills",
     ],
   },
   {
     year: 2021,
     items: [
-      "Won the interstate merathon, died 4 times on the way.",
-      "Built a side project to help the people of my country win the war against covid",
-      "Started a podcast with my brother, we talk about the latest tech news",
+      "Baccalauréat (Series C) — Scientific track diploma",
+      "Graduated with a scientific track baccalaureate",
+      "Opened the door to a career in technology",
     ],
   },
   {
     year: 2020,
     items: [
-      "Back at it again, this time joined facebook as a software engineer",
-      "Went on to jump right in the metaverse, and joined Oculus as a software engineer",
-      "Champion of international tetris competition held between me and my brother",
+      "Bachelor's Degree in Applied Languages and Civilization — Faculty of Letters and Human Sciences (2017-2020)",
+      "Completed a three-year programme in applied languages and culture",
+      "Sharpened communication and writing skills",
     ],
   },
   {
-    year: 2019,
+    year: 2016,
     items: [
-      "Mid life crisis and decided to change career",
-      "Went on to do a Masters in Data Science",
-      "Ended up owning a farm and a small business",
-    ],
-  },
-  {
-    year: 2018,
-    items: [
-      "Graduate with a Bachelor of Mathematics",
-      "Graduate with a Bachelor of Computer Science",
-      "Graduate with a Bachelor of Statistics",
+      "Baccalauréat (Series A2) — Literature track diploma",
+      "First high school diploma in the literature track",
+      "Laid the foundations of a lifelong curiosity for learning",
     ],
   },
 ];
