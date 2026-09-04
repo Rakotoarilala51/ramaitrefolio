@@ -4,6 +4,7 @@ import { useState } from "react";
 import { IoMenu } from "react-icons/io5";
 import Logo from "@/components/Logo";
 import { navItems } from "@/data/navItems";
+import { siteConfig } from "@/data/site";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -32,6 +33,15 @@ export default function MobileNav() {
               {item.label}
             </a>
           ))}
+          <a
+            href={siteConfig.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="font-medium text-white text-sm px-4 py-2 rounded-md bg-gradient-to-b from-[#464d55] to-[#25292e] hover:opacity-80"
+          >
+            Download CV
+          </a>
         </div>
       ) : null}
     </div>
