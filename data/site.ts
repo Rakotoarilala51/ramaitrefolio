@@ -29,6 +29,6 @@ export const siteConfig: SiteConfig = {
     { label: "Aceternity", url: "https://aceternity.com" },
   ],
   buildingOutro: "when I'm not working on my day job.",
-  cvUrl: "/cv.pdf",
+  cvUrl: "/cv/aina rakotoarilala.pdf",
   footerNote: "Devpro Portfolio Template. All rights reserved.",
 };
