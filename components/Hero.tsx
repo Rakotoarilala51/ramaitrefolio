@@ -11,7 +11,7 @@ export default function Hero() {
         {siteConfig.description}
       </p>
       <div className="mt-8 text-zinc-400 text-sm md:text-base max-w-2xl leading-loose tracking-wide">
-        {siteConfig.buildingIntro}{" "}
+      { /* {siteConfig.buildingIntro}{" "}
         {siteConfig.buildingLinks.map((link, index) => (
           <span key={link.url}>
             <LinkPreview
@@ -23,7 +23,7 @@ export default function Hero() {
             {index < siteConfig.buildingLinks.length - 1 ? " and " : ""}
           </span>
         ))}{" "}
-        {siteConfig.buildingOutro}
+        {siteConfig.buildingOutro}*/}
       </div>
     </div>
   );
