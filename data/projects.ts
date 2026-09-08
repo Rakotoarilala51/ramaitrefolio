@@ -2,6 +2,7 @@ export type Project = {
   title: string;
   description: string;
   href: string;
+  demo?: string;
   image: string;
   stack: string[];
 };
@@ -20,6 +21,7 @@ export const projects: Project[] = [
     description:
       "In-browser code editor built with Next.js and Monaco to practice algorithms and solve problems.",
     href: "https://github.com/Rakotoarilala51/Eni-Editor",
+    demo: "https://eni-editor.vercel.app/",
     image: "/images/projects/enieditor.png",
     stack: ["TypeScript", "Next.js", "React"],
   },
