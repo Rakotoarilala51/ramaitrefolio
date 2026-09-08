@@ -1,9 +1,8 @@
 import { siteConfig } from "@/data/site";
-import LinkPreview from "./LinkPreview";
 
 export default function Hero() {
   return (
-    <div className="max-w-5xl mx-auto mt-10 md:mt-20 px-8">
+    <div className="portfolio-hero max-w-5xl mx-auto mt-10 md:mt-20 px-8">
       <h1 className="font-bold text-3xl md:text-5xl leading-tight text-zinc-50 max-w-3xl">
         {siteConfig.tagline} <span className="text-cyan-500">{siteConfig.highlight}</span>
       </h1>

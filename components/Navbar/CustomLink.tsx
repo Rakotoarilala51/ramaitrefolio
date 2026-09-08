@@ -16,7 +16,7 @@ export default function CustomLink({
   const active = pathname === href;
 
   return (
-    <Link href={href} className={`text-white text-sm relative ${className}`}>
+    <Link href={href} className={`portfolio-nav-link text-white text-sm relative ${className}`}>
       {active ? (
         <span className="absolute inset-0 rounded-md bg-zinc-700/60" />
       ) : null}
