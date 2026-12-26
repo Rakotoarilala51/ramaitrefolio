@@ -22,7 +22,7 @@ export const siteConfig: SiteConfig = {
   tagline: "I'm a software engineer that rarely",
   highlight: "writes code.",
   description:
-    "Meet Manu Arora, the self-proclaimed code wizard who can turn caffeine into beautiful websites. His passion for building clean and functional designs is only rivaled by his passion for finding the perfect GIF to express his excitement.",
+    "Meet Aina Rakotoarilala, the self-proclaimed code wizard who can turn caffeine into beautiful websites. His passion for building clean and functional designs is only rivaled by his passion for finding the perfect GIF to express his excitement.",
   buildingIntro: "Building",
   buildingLinks: [
     { label: "Algochurn", url: "https://algochurn.com" },
