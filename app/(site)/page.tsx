@@ -5,12 +5,15 @@ import Projects from "@/components/Projects";
 import OpenSourceContributions from "@/components/OpenSourceContributions";
 import TechStack from "@/components/TechStack";
 import Currently from "@/components/Currently";
+import { getEntries } from "@/lib/content";
 
-export default function Home() {
+export default async function Home() {
+  const workExperience = await getEntries("experience");
+
   return (
     <Container>
       <Hero />
-      <Experience />
+      <Experience workExperience={workExperience} />
       <h1 className="text-2xl md:text-3xl text-white font-bold max-w-5xl mx-auto px-8 mt-40">
         I&apos;ve been building a lot of things
       </h1>
