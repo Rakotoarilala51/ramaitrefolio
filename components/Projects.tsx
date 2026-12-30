@@ -1,15 +1,17 @@
 import Image from "next/image";
 import { BsTerminal } from "react-icons/bs";
 import { FiExternalLink } from "react-icons/fi";
-import { projects } from "@/data/projects";
+import { getEntries } from "@/lib/content";
 import { stack } from "@/constants/stack";
 
-export default function Projects() {
+export default async function Projects() {
+  const projects = await getEntries("projects");
+
   return (
     <div className="max-w-5xl mx-auto px-8">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-20">
         {projects.map((project) => (
-          <div key={project.href} className="relative group block p-2">
+          <div key={project.id} className="relative group block p-2">
             <div className="portfolio-card rounded-2xl overflow-hidden bg-zinc-800 border border-transparent group-hover:border-zinc-700 relative z-50">
               <div className="relative z-50">
                 <div className="h-44 sm:h-60 md:h-44 w-full relative transition duration-500 bg-black/10 group-hover:bg-transparent">
