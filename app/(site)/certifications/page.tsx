@@ -1,8 +1,10 @@
 import Container from "@/components/Container";
 import { TbCertificate, TbExternalLink } from "react-icons/tb";
-import { certifications } from "@/data/certifications";
+import { getEntries } from "@/lib/content";
 
-export default function CertificationsPage() {
+export default async function CertificationsPage() {
+  const certifications = await getEntries("certifications");
+
   return (
     <Container>
       <div className="max-w-5xl mx-auto px-8 mt-10 md:mt-20">
@@ -18,7 +20,7 @@ export default function CertificationsPage() {
       <div className="max-w-5xl mx-auto px-8 grid grid-cols-1 sm:grid-cols-2 gap-10 mt-20">
         {certifications.map((cert) => (
           <div
-            key={`${cert.issuer}-${cert.title}`}
+            key={cert.id}
             className="relative rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-800/60 to-zinc-900/40 p-6 flex flex-col"
           >
             <div className="flex flex-row items-start justify-between">
