@@ -1,11 +1,13 @@
-import { currently } from "@/data/currently";
+import { getEntries } from "@/lib/content";
 
-export default function Currently() {
+export default async function Currently() {
+  const currently = await getEntries("currently");
+
   return (
     <div>
       <h2 className="font-bold text-zinc-50 mb-2">Currently</h2>
       {currently.map((item) => (
-        <div key={item.label} className="my-8">
+        <div key={item.id} className="my-8">
           <h4 className="text-sm font-bold uppercase tracking-wider text-zinc-500">
             {item.label}
           </h4>
