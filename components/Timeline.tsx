@@ -1,17 +1,13 @@
 "use client";
 import { HiOutlineCheckCircle } from "react-icons/hi";
+import type { TimelineItem } from "@/data/timeline";
 
-export type TimelineItem = {
-  year: number;
-  items: string[];
-};
-
-export default function Timeline({ timeline }: { timeline: TimelineItem[] }) {
+export default function Timeline({ timeline }: { timeline: (TimelineItem & { id: string })[] }) {
   return (
     <div className="max-w-3xl mx-auto divide-zinc-800 relative">
       <div className="absolute h-full w-[4px] bg-gradient-to-b from-transparent via-cyan-500 to:transparent -left-4 md:-left-10" />
       {timeline.map((item) => (
-        <div key={item.year} className="border-b border-zinc-800">
+        <div key={item.id} className="border-b border-zinc-800">
           <h1 className="text-xl font-bold text-zinc-200 my-8 relative">
             <div className="h-3 md:h-4 w-3 md:w-4 border-2 border-cyan-500 bg-zinc-800 rounded-full absolute -left-[20px] md:-left-[46px] top-2 md:top-1" />
             {item.year}
