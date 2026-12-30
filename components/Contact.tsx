@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { contactInfo } from "@/data/contact";
+import type { ContactInfo } from "@/data/contact";
 
-export default function Contact() {
+export default function Contact({ contact }: { contact: ContactInfo }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -12,13 +12,13 @@ export default function Contact() {
         <div className="mb-3 bg-zinc-800 border border-zinc-700/60 rounded-2xl p-4 shadow-xl">
           <p className="text-zinc-100 font-bold text-sm mb-4">Let&apos;s talk</p>
           <a
-            href={`mailto:${contactInfo.email}`}
+            href={`mailto:${contact.email}`}
             className="block text-zinc-400 text-sm hover:text-cyan-500 transition duration-150 mb-2"
           >
-            {contactInfo.email}
+            {contact.email}
           </a>
           <a
-            href={contactInfo.twitter}
+            href={contact.twitter}
             target="_blank"
             rel="noopener noreferrer"
             className="block text-zinc-400 text-sm hover:text-cyan-500 transition duration-150 mb-2"
@@ -26,7 +26,7 @@ export default function Contact() {
             Twitter
           </a>
           <a
-            href={contactInfo.github}
+            href={contact.github}
             target="_blank"
             rel="noopener noreferrer"
             className="block text-zinc-400 text-sm hover:text-cyan-500 transition duration-150"
