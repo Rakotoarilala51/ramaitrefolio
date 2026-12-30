@@ -3,11 +3,16 @@
 import Image from "next/image";
 import { useState } from "react";
 import { BsCheck2 } from "react-icons/bs";
-import { workExperience } from "@/data/workExperience";
+import type { WorkExperience } from "@/data/workExperience";
 
-export default function Experience() {
+export default function Experience({
+  workExperience,
+}: {
+  workExperience: (WorkExperience & { id: string })[];
+}) {
   const [active, setActive] = useState(0);
   const current = workExperience[active];
+  if (!current) return null;
 
   return (
     <div className="max-w-5xl mx-auto px-8">
@@ -23,7 +28,7 @@ export default function Experience() {
             <span className="absolute z-20 h-[0.1rem] w-[0.1rem] rounded-[9999px] bg-blue-700 shadow-[0_0_0_1px_#ffffff10] rotate-[180deg] before:bg-gradient-to-l before:from-transparent before:via-blue-500 before:to-cyan-500" />
           </div>
           {workExperience.map((job, index) => (
-            <div key={job.company} className="relative my-2">
+            <div key={job.id} className="relative my-2">
               <button
                 onClick={() => setActive(index)}
                 className={`px-4 py-2 text-zinc-400 relative z-20 min-w-28 w-full text-left rounded-md flex flex-row space-x-2 items-center group ${
