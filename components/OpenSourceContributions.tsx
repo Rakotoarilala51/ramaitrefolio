@@ -1,5 +1,5 @@
 import { AiOutlinePullRequest } from "react-icons/ai";
-import { contributions } from "@/data/contributions";
+import { getEntries } from "@/lib/content";
 
 const statusStyles: Record<string, string> = {
   Open: "text-cyan-400 bg-cyan-500/10 border-cyan-500/30",
@@ -7,13 +7,15 @@ const statusStyles: Record<string, string> = {
   Committed: "text-zinc-300 bg-zinc-500/10 border-zinc-500/30",
 };
 
-export default function OpenSourceContributions() {
+export default async function OpenSourceContributions() {
+  const contributions = await getEntries("contributions");
+
   return (
     <div className="max-w-5xl mx-auto px-8 relative mb-20 overflow-hidden">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-20 mx-auto">
         {contributions.map((contribution) => (
           <a
-            key={contribution.prUrl}
+            key={contribution.id}
             href={contribution.prUrl}
             target="_blank"
             rel="noopener noreferrer"
