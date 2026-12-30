@@ -1,31 +1,24 @@
 import Link from "next/link";
-import {
-  AiOutlineGithub,
-  AiOutlineLinkedin,
-  AiOutlineTwitter,
-} from "react-icons/ai";
 import Logo from "@/components/Logo";
-import { navItems } from "@/data/navItems";
-import { socials } from "@/data/socials";
-import { siteConfig } from "@/data/site";
+import { socialIcons } from "@/components/socialIcons";
+import { getEntries, getSingle } from "@/lib/content";
 
-const socialIcons = {
-  twitter: AiOutlineTwitter,
-  linkedin: AiOutlineLinkedin,
-  github: AiOutlineGithub,
-};
-
-export default function Footer() {
+export default async function Footer() {
+  const [siteConfig, navItems, socials] = await Promise.all([
+    getSingle("site"),
+    getEntries("navItems"),
+    getEntries("socials"),
+  ]);
   const year = new Date().getFullYear();
 
   return (
     <div className="border-t border-slate-900/5 py-10 max-w-6xl mx-auto px-8">
       <div className="flex flex-col justify-center items-center py-10">
-        <Logo className="text-white text-xl" />
+        <Logo site={siteConfig} className="text-white text-xl" />
         <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 mt-4">
           {navItems.map((item) => (
             <Link
-              key={item.href}
+              key={item.id}
               href={item.href}
               className="text-zinc-100 text-sm relative"
             >
@@ -43,7 +36,7 @@ export default function Footer() {
             const Icon = socialIcons[social.icon];
             return (
               <a
-                key={social.label}
+                key={social.id}
                 href={social.href}
                 className="text-zinc-500 text-sm relative"
                 target="_blank"
