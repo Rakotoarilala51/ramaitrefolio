@@ -1,6 +1,8 @@
-import { siteConfig } from "@/data/site";
+import { getSingle } from "@/lib/content";
 
-export default function Hero() {
+export default async function Hero() {
+  const siteConfig = await getSingle("site");
+
   return (
     <div className="portfolio-hero max-w-5xl mx-auto mt-10 md:mt-20 px-8">
       <h1 className="font-bold text-3xl md:text-5xl leading-tight text-zinc-50 max-w-3xl">
