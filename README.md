@@ -1,3 +1,11 @@
+# ramaitrefolio
+
+## Content and backoffice
+
+The content comes from the NestJS API in `../backoffice-portfolio-backend` (see its README to start it and create the admin account). Copy `.env.example` to `.env.local` and set `API_URL`: it is needed by `next build` too, which reads the content from the API.
+
+The backoffice is at `/admin`. Changes made there show on the site at once; changes made straight through the API show within 5 minutes. Without `API_URL`, the site serves `data/*.ts` and has no backoffice.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
