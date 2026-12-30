@@ -1,8 +1,10 @@
 import Container from "@/components/Container";
 import { TbTrophy } from "react-icons/tb";
-import { tournaments } from "@/data/tournaments";
+import { getEntries } from "@/lib/content";
 
-export default function TournamentsPage() {
+export default async function TournamentsPage() {
+  const tournaments = await getEntries("tournaments");
+
   return (
     <Container>
       <div className="max-w-5xl mx-auto px-8 mt-10 md:mt-20">
@@ -18,7 +20,7 @@ export default function TournamentsPage() {
       <div className="max-w-5xl mx-auto px-8 grid grid-cols-1 sm:grid-cols-2 gap-10 mt-20">
         {tournaments.map((tournament) => (
           <div
-            key={tournament.name}
+            key={tournament.id}
             className="relative rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-800/60 to-zinc-900/40 p-6 flex flex-col"
           >
             <div className="flex flex-row items-start justify-between">
