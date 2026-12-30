@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { blogs } from "@/data/blogs";
+import { getEntries } from "@/lib/content";
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
@@ -9,13 +9,15 @@ function formatDate(date: string) {
   });
 }
 
-export default function AllBlogs() {
+export default async function AllBlogs() {
+  const blogs = await getEntries("blogs");
+
   return (
     <div>
       <div className="flex max-w-3xl flex-col space-y-16">
         {blogs.map((blog) => (
           <Link
-            key={blog.slug}
+            key={blog.id}
             href={`/blogs/${blog.slug}`}
             className="relative md:p-8"
           >
