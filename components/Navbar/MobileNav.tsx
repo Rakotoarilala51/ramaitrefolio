@@ -3,16 +3,15 @@
 import { useState } from "react";
 import { IoMenu } from "react-icons/io5";
 import Logo from "@/components/Logo";
-import { navItems } from "@/data/navItems";
-import { siteConfig } from "@/data/site";
+import type { NavProps } from "./Navbar";
 
-export default function MobileNav() {
+export default function MobileNav({ site, navItems }: NavProps) {
   const [open, setOpen] = useState(false);
 
   return (
     <div className="relative w-full">
       <div className="flex flex-row justify-between items-center w-full">
-        <Logo className="text-zinc-100" />
+        <Logo site={site} className="text-zinc-100" />
         <button
           onClick={() => setOpen((prev) => !prev)}
           aria-label="Toggle menu"
@@ -25,7 +24,7 @@ export default function MobileNav() {
         <div className="absolute top-full left-0 right-0 mt-2 bg-zinc-800 border border-zinc-700/60 rounded-2xl p-4 flex flex-col space-y-2">
           {navItems.map((item) => (
             <a
-              key={item.href}
+              key={item.id}
               href={item.href}
               onClick={() => setOpen(false)}
               className="text-white text-sm px-4 py-2 rounded-md hover:bg-zinc-700/60"
@@ -34,7 +33,7 @@ export default function MobileNav() {
             </a>
           ))}
           <a
-            href={siteConfig.cvUrl}
+            href={site.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
