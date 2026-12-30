@@ -1,21 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/data/site";
+import type { SiteContent } from "@/lib/content/collections";
 
-export default function Logo({ className = "" }: { className?: string }) {
+export default function Logo({
+  site,
+  className = "",
+}: {
+  site: Pick<SiteContent, "name" | "avatar">;
+  className?: string;
+}) {
   return (
     <Link
       href="/"
       className={`font-bold text-sm flex items-center justify-center text-white space-x-2 ${className}`}
     >
       <Image
-        src={siteConfig.avatar}
+        src={site.avatar}
         alt="Avatar"
         width={30}
         height={30}
         className="transition duration-500 blur-0 scale-100 rounded-full"
       />
-      <span className="font-bold">{siteConfig.name}</span>
+      <span className="font-bold">{site.name}</span>
     </Link>
   );
 }
