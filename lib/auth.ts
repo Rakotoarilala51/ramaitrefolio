@@ -14,9 +14,14 @@ export async function fetchAsAdmin(path: string, init: RequestInit = {}) {
   return fetchApi(path, { ...init, headers, cache: "no-store" });
 }
 
+/** Whether a session cookie is there, valid or not. */
+export async function hasSession() {
+  return (await cookies()).has(COOKIE);
+}
+
 /** The API is the judge: it knows whether the session is still valid. */
 export const isAdmin = cache(async () => {
-  if (!isApiConfigured() || !(await cookies()).has(COOKIE)) return false;
+  if (!isApiConfigured() || !(await hasSession())) return false;
   const response = await fetchAsAdmin("auth/me");
   if (response.status === 401) return false;
   if (!response.ok) throw new Error(`API: auth/me answered ${response.status}`);
