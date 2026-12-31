@@ -1,21 +1,19 @@
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer";
 import Contact from "@/components/Contact";
-import { getSingle } from "@/lib/content";
+import PrefetchContent from "@/components/PrefetchContent";
 
-export default async function SiteLayout({
+export default function SiteLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const contact = await getSingle("contact");
-
   return (
-    <>
+    <PrefetchContent keys={["site", "navItems", "socials", "contact"]}>
       <Navbar />
       {children}
-      <Footer />
-      <Contact contact={contact} />
-    </>
+      <Footer year={new Date().getFullYear()} />
+      <Contact />
+    </PrefetchContent>
   );
 }
