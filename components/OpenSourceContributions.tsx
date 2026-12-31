@@ -1,5 +1,7 @@
+"use client";
+
 import { AiOutlinePullRequest } from "react-icons/ai";
-import { getEntries } from "@/lib/content";
+import { useEntries } from "@/hooks/useContent";
 
 const statusStyles: Record<string, string> = {
   Open: "text-cyan-400 bg-cyan-500/10 border-cyan-500/30",
@@ -7,8 +9,8 @@ const statusStyles: Record<string, string> = {
   Committed: "text-zinc-300 bg-zinc-500/10 border-zinc-500/30",
 };
 
-export default async function OpenSourceContributions() {
-  const contributions = await getEntries("contributions");
+export default function OpenSourceContributions() {
+  const { data: contributions = [] } = useEntries("contributions");
 
   return (
     <div className="max-w-5xl mx-auto px-8 relative mb-20 overflow-hidden">
