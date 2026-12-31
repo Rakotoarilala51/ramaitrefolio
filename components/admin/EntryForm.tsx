@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useState } from "react";
-import { saveEntry } from "@/app/admin/actions";
-import type { Field } from "@/lib/content/collections";
+import { useEntryForm } from "@/hooks/useEntryForm";
+import type { CollectionKey, Field } from "@/lib/content/collections";
 import UploadInput from "./UploadInput";
 import { inputClass, primaryButton, secondaryButton } from "./styles";
 
@@ -17,12 +16,10 @@ function FieldInput({
   field,
   value,
   describedBy,
-  onUploading,
 }: {
   field: Field;
   value: unknown;
   describedBy?: string;
-  onUploading: (uploading: boolean) => void;
 }) {
   const id = `field-${field.name}`;
   const common = {
@@ -80,7 +77,6 @@ function FieldInput({
           kind={field.type}
           defaultValue={String(value ?? "")}
           describedBy={describedBy}
-          onUploading={onUploading}
         />
       );
     default:
@@ -96,36 +92,32 @@ function FieldInput({
 
 export default function EntryForm({
   collection,
+  single,
   id,
   fields,
   values,
-  backHref,
 }: {
-  collection: string;
+  collection: CollectionKey;
+  /** Content that exists once, rather than an entry of a list. */
+  single: boolean;
+  /** Null for a new entry. */
   id: string | null;
   fields: Field[];
   values: Record<string, unknown>;
-  backHref?: string;
 }) {
-  const [state, action, pending] = useActionState(
-    saveEntry.bind(null, collection, id),
-    {},
-  );
-  const [uploads, setUploads] = useState(0);
+  const form = useEntryForm({ collection, single, id, fields });
 
   return (
     <form
       noValidate
-      // Not `action={action}`: React would reset the fields after an error.
       onSubmit={(event) => {
         event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        startTransition(() => action(formData));
+        form.submit(new FormData(event.currentTarget));
       }}
       className="max-w-2xl space-y-6"
     >
       {fields.map((field) => {
-        const error = state.errors?.[field.name];
+        const error = form.errors?.[field.name];
         const hint = [
           field.hint,
           field.type === "lines" ? "Une ligne par élément" : null,
@@ -148,9 +140,6 @@ export default function EntryForm({
               field={field}
               value={values[field.name]}
               describedBy={describedBy}
-              onUploading={(uploading) =>
-                setUploads((count) => count + (uploading ? 1 : -1))
-              }
             />
             {describedBy ? (
               <p
@@ -179,22 +168,19 @@ export default function EntryForm({
       })}
 
       <div className="flex items-center gap-3">
-        <button
-          disabled={pending || uploads > 0}
-          className={primaryButton}
-        >
-          {pending ? "Enregistrement…" : "Enregistrer"}
+        <button disabled={!form.canSubmit} className={primaryButton}>
+          {form.isSaving ? "Enregistrement…" : "Enregistrer"}
         </button>
-        {backHref ? (
-          <Link href={backHref} className={secondaryButton}>
+        {single ? null : (
+          <Link href={form.listHref} className={secondaryButton}>
             Annuler
           </Link>
-        ) : null}
+        )}
         <p
           role="status"
-          className={`text-sm ${state.success ? "text-green-400" : "text-red-400"}`}
+          className={`text-sm ${form.isSaved ? "text-green-400" : "text-red-400"}`}
         >
-          {pending ? "" : state.message}
+          {form.message}
         </p>
       </div>
     </form>
