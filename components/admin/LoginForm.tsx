@@ -1,14 +1,25 @@
 "use client";
 
-import { useActionState } from "react";
-import { login } from "@/app/admin/actions";
+import { useLogin } from "@/hooks/useAuth";
 import { inputClass, primaryButton } from "./styles";
 
 export default function LoginForm() {
-  const [state, action, pending] = useActionState(login, {});
+  const login = useLogin();
+  // Until the next page shows, the button stays disabled.
+  const pending = login.isPending || login.isSuccess;
 
   return (
-    <form action={action} className="space-y-4">
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        login.mutate({
+          email: String(formData.get("email")),
+          password: String(formData.get("password")),
+        });
+      }}
+      className="space-y-4"
+    >
       <div>
         <label htmlFor="email" className="block text-sm text-zinc-300 mb-1">
           E-mail
@@ -36,9 +47,9 @@ export default function LoginForm() {
           className={inputClass}
         />
       </div>
-      {state.message ? (
+      {login.error ? (
         <p role="alert" className="text-sm text-red-400">
-          {state.message}
+          {login.error.message}
         </p>
       ) : null}
       <button disabled={pending} className={`${primaryButton} w-full`}>
