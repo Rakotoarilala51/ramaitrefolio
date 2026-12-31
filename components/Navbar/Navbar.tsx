@@ -1,7 +1,9 @@
+"use client";
+
 import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
 import type { NavItem } from "@/data/navItems";
-import { getEntries, getSingle } from "@/lib/content";
+import { useEntries, useSingle } from "@/hooks/useContent";
 import type { SiteContent } from "@/lib/content/collections";
 
 export type NavProps = {
@@ -9,11 +11,10 @@ export type NavProps = {
   navItems: (NavItem & { id: string })[];
 };
 
-export default async function Navbar() {
-  const [site, navItems] = await Promise.all([
-    getSingle("site"),
-    getEntries("navItems"),
-  ]);
+export default function Navbar() {
+  const { data: site } = useSingle("site");
+  const { data: navItems = [] } = useEntries("navItems");
+  if (!site) return null;
 
   return (
     <div className="flex flex-row items-center justify-between py-8 max-w-5xl mx-auto relative z-[100] px-8">
