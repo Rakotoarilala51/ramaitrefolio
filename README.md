@@ -4,6 +4,8 @@
 
 The content comes from the NestJS API in `../backoffice-portfolio-backend` (see its README to start it and create the admin account). Copy `.env.example` to `.env.local` and set `API_URL`: it is needed by `next build` too, which reads the content from the API.
 
+API calls use TanStack Query: `hooks/useContent.ts` reads (`useQuery`), `hooks/useContentMutations.ts` and `hooks/useAuth.ts` write (`useMutation`). `hooks/useUiStore.ts` is the Zustand store, for the state of the interface only (menu, contact panel, selected job). Every custom hook lives in `hooks/`. The browser only talks to this site's `/api` routes, which add the session kept in an `httpOnly` cookie before calling NestJS. A public page wraps its content in `<PrefetchContent keys={[…]}>`, so that its HTML is complete: list there every collection the page reads.
+
 The backoffice is at `/admin`. Changes made there show on the site at once; changes made straight through the API show within 5 minutes. Without `API_URL`, the site serves `data/*.ts` and has no backoffice.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
