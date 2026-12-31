@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import type { ContactInfo } from "@/data/contact";
+import { useSingle } from "@/hooks/useContent";
+import { useUiStore } from "@/hooks/useUiStore";
 
-export default function Contact({ contact }: { contact: ContactInfo }) {
-  const [open, setOpen] = useState(false);
+export default function Contact() {
+  const { data: contact } = useSingle("contact");
+  const isOpen = useUiStore((state) => state.isContactOpen);
+  const toggle = useUiStore((state) => state.toggleContact);
+  if (!contact) return null;
 
   return (
     <div className="fixed right-4 md:right-10 bottom-10 flex flex-col items-end z-[99999]">
-      {open ? (
+      {isOpen ? (
         <div className="mb-3 bg-zinc-800 border border-zinc-700/60 rounded-2xl p-4 shadow-xl">
           <p className="text-zinc-100 font-bold text-sm mb-4">Let&apos;s talk</p>
           <a
@@ -36,7 +39,7 @@ export default function Contact({ contact }: { contact: ContactInfo }) {
         </div>
       ) : null}
       <button
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={toggle}
         aria-label="Contact"
         className="bg-zinc-700 w-14 h-14 rounded-full flex items-center justify-center hover:scale-105 hover:shadow-xl transition duration-200 shadow-lg"
       >
