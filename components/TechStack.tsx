@@ -1,8 +1,10 @@
-import { stack } from "@/constants/stack";
-import { getEntries } from "@/lib/content";
+"use client";
 
-export default async function TechStack() {
-  const techStack = await getEntries("techStack");
+import { stack } from "@/constants/stack";
+import { useEntries } from "@/hooks/useContent";
+
+export default function TechStack() {
+  const { data: techStack = [] } = useEntries("techStack");
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
