@@ -1,15 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { socialIcons } from "@/components/socialIcons";
-import { getEntries, getSingle } from "@/lib/content";
+import { useEntries, useSingle } from "@/hooks/useContent";
 
-export default async function Footer() {
-  const [siteConfig, navItems, socials] = await Promise.all([
-    getSingle("site"),
-    getEntries("navItems"),
-    getEntries("socials"),
-  ]);
-  const year = new Date().getFullYear();
+export default function Footer({ year }: { year: number }) {
+  const { data: siteConfig } = useSingle("site");
+  const { data: navItems = [] } = useEntries("navItems");
+  const { data: socials = [] } = useEntries("socials");
+  if (!siteConfig) return null;
 
   return (
     <div className="border-t border-slate-900/5 py-10 max-w-6xl mx-auto px-8">
