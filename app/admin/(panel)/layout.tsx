@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { logout } from "@/app/admin/actions";
 import AdminNav from "@/components/admin/AdminNav";
+import LogoutButton from "@/components/admin/LogoutButton";
 import { secondaryButton } from "@/components/admin/styles";
 import { requireAdmin } from "@/lib/auth";
 import { collectionKeys, collections } from "@/lib/content/collections";
@@ -20,9 +20,7 @@ export default async function PanelLayout({
           <a href="/" target="_blank" className={secondaryButton}>
             Voir le site
           </a>
-          <form action={logout}>
-            <button className={secondaryButton}>Déconnexion</button>
-          </form>
+          <LogoutButton />
         </div>
       </header>
       <div className="grid gap-8 md:grid-cols-[12rem_minmax(0,1fr)]">
