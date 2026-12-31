@@ -1,11 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import { BsTerminal } from "react-icons/bs";
 import { FiExternalLink } from "react-icons/fi";
-import { getEntries } from "@/lib/content";
+import { useEntries } from "@/hooks/useContent";
 import { stack } from "@/constants/stack";
 
-export default async function Projects() {
-  const projects = await getEntries("projects");
+export default function Projects() {
+  const { data: projects = [] } = useEntries("projects");
 
   return (
     <div className="max-w-5xl mx-auto px-8">
