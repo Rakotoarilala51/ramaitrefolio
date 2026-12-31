@@ -85,3 +85,13 @@ export function parseEntry(fields: Field[], formData: FormData) {
 
   return { data, errors };
 }
+
+/** The API answers « field: explanation » for each field it refuses. */
+export function readRefusal(fields: Field[], messages: string[]) {
+  const errors: FieldErrors = {};
+  for (const line of messages) {
+    const [, name, text] = /^(\w+): (.+)$/.exec(line) ?? [];
+    if (fields.some((field) => field.name === name)) errors[name] ??= text;
+  }
+  return errors;
+}
