@@ -1,51 +1,46 @@
 import "server-only";
-import { cache } from "react";
 import { fetchApi, isApiConfigured } from "@/lib/api";
-import type { CollectionKey, ContentMap, SingleContent } from "./collections";
+import { collections, type CollectionKey, type ContentMap } from "./collections";
 import { defaults } from "./defaults";
+import type { Entry } from "./query";
 
-export type Entry<T> = T & { id: string };
+/** Expired after each change made in the backoffice. */
+export const CONTENT_TAG = "content";
 
-/** The backoffice refreshes the site itself: this covers changes made elsewhere. */
+/** Covers the changes made straight through the API. */
 const REVALIDATE_SECONDS = 300;
 
-async function fetchEntries(
-  key: CollectionKey,
-  init: RequestInit,
-): Promise<Entry<object>[]> {
-  const response = await fetchApi(`content/${key}`, init);
-  // A single entry that was never filled in.
-  if (response.status === 404) return [];
+function getDefaults(key: CollectionKey) {
+  return defaults[key].map((data, i) => ({ ...data, id: `${key}-${i}` }));
+}
+
+/**
+ * Entries of a collection; content that exists once comes as a single entry.
+ * `fresh` skips the cache, for the backoffice.
+ */
+export async function getEntries<K extends CollectionKey>(
+  key: K,
+  { fresh = false } = {},
+) {
+  return (await loadEntries(key, fresh)) as Entry<ContentMap[K]>[];
+}
+
+async function loadEntries(key: CollectionKey, fresh: boolean) {
+  if (!isApiConfigured()) return getDefaults(key);
+
+  const response = await fetchApi(
+    `content/${key}`,
+    fresh
+      ? { cache: "no-store" }
+      : { next: { revalidate: REVALIDATE_SECONDS, tags: [CONTENT_TAG] } },
+  );
+  // Content that was never filled in.
+  if (response.status === 404 && collections[key].single) {
+    return getDefaults(key);
+  }
   if (!response.ok) {
     throw new Error(`API: content/${key} answered ${response.status}`);
   }
   const content = await response.json();
   return Array.isArray(content) ? content : [content];
-}
-
-const loadEntries = cache(
-  async (key: CollectionKey): Promise<Entry<object>[]> => {
-    if (!isApiConfigured()) {
-      return defaults[key].map((data, i) => ({ ...data, id: `${key}-${i}` }));
-    }
-    return fetchEntries(key, { next: { revalidate: REVALIDATE_SECONDS } });
-  },
-);
-
-export async function getEntries<K extends CollectionKey>(key: K) {
-  return (await loadEntries(key)) as Entry<ContentMap[K]>[];
-}
-
-export async function getSingle<K extends keyof SingleContent>(
-  key: K,
-): Promise<ContentMap[K]> {
-  const [entry] = await getEntries(key);
-  return entry ?? defaults[key][0];
-}
-
-/** Current entries, straight from the API: for the backoffice. */
-export async function getFreshEntries(key: CollectionKey) {
-  return (await fetchEntries(key, { cache: "no-store" })) as Entry<
-    Record<string, unknown>
-  >[];
 }
