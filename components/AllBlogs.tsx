@@ -1,16 +1,20 @@
+"use client";
+
 import Link from "next/link";
-import { getEntries } from "@/lib/content";
+import { useEntries } from "@/hooks/useContent";
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
+    // Same result on the server and in every visitor's browser.
+    timeZone: "UTC",
   });
 }
 
-export default async function AllBlogs() {
-  const blogs = await getEntries("blogs");
+export default function AllBlogs() {
+  const { data: blogs = [] } = useEntries("blogs");
 
   return (
     <div>
