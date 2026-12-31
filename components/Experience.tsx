@@ -1,17 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { BsCheck2 } from "react-icons/bs";
-import type { WorkExperience } from "@/data/workExperience";
+import { useEntries } from "@/hooks/useContent";
+import { useUiStore } from "@/hooks/useUiStore";
 
-export default function Experience({
-  workExperience,
-}: {
-  workExperience: (WorkExperience & { id: string })[];
-}) {
-  const [active, setActive] = useState(0);
-  const current = workExperience[active];
+export default function Experience() {
+  const { data: workExperience = [] } = useEntries("experience");
+  const selectedId = useUiStore((state) => state.selectedJobId);
+  const selectJob = useUiStore((state) => state.selectJob);
+  const current =
+    workExperience.find((job) => job.id === selectedId) ?? workExperience[0];
   if (!current) return null;
 
   return (
@@ -27,12 +26,12 @@ export default function Experience({
           <div className="absolute -left-6 w-px h-full bg-zinc-800 overflow-hidden hidden md:block">
             <span className="absolute z-20 h-[0.1rem] w-[0.1rem] rounded-[9999px] bg-blue-700 shadow-[0_0_0_1px_#ffffff10] rotate-[180deg] before:bg-gradient-to-l before:from-transparent before:via-blue-500 before:to-cyan-500" />
           </div>
-          {workExperience.map((job, index) => (
+          {workExperience.map((job) => (
             <div key={job.id} className="relative my-2">
               <button
-                onClick={() => setActive(index)}
+                onClick={() => selectJob(job.id)}
                 className={`px-4 py-2 text-zinc-400 relative z-20 min-w-28 w-full text-left rounded-md flex flex-row space-x-2 items-center group ${
-                  active === index ? "bg-zinc-800" : ""
+                  job.id === current.id ? "bg-zinc-800" : ""
                 }`}
               >
                 <div className="bg-gradient-to-br from-zinc-700 to-zinc-800 p-1 h-6 w-6 flex items-center justify-center rounded-full">
