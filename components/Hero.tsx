@@ -1,7 +1,10 @@
-import { getSingle } from "@/lib/content";
+"use client";
 
-export default async function Hero() {
-  const siteConfig = await getSingle("site");
+import { useSingle } from "@/hooks/useContent";
+
+export default function Hero() {
+  const { data: siteConfig } = useSingle("site");
+  if (!siteConfig) return null;
 
   return (
     <div className="portfolio-hero max-w-5xl mx-auto mt-10 md:mt-20 px-8">
