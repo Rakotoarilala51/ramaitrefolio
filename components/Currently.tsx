@@ -1,7 +1,9 @@
-import { getEntries } from "@/lib/content";
+"use client";
 
-export default async function Currently() {
-  const currently = await getEntries("currently");
+import { useEntries } from "@/hooks/useContent";
+
+export default function Currently() {
+  const { data: currently = [] } = useEntries("currently");
 
   return (
     <div>
