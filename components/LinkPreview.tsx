@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useHover } from "@/hooks/useHover";
 
 export default function LinkPreview({
   url,
@@ -12,7 +12,7 @@ export default function LinkPreview({
   className?: string;
   children: React.ReactNode;
 }) {
-  const [showPreview, setShowPreview] = useState(false);
+  const { isHovered, hoverProps } = useHover();
 
   const previewSrc = `https://api.microlink.io/?url=${encodeURIComponent(
     url
@@ -25,14 +25,13 @@ export default function LinkPreview({
         target="_blank"
         rel="noopener noreferrer"
         className={`${className} ${
-          showPreview ? "text-cyan-500" : ""
+          isHovered ? "text-cyan-500" : ""
         }`}
-        onMouseEnter={() => setShowPreview(true)}
-        onMouseLeave={() => setShowPreview(false)}
+        {...hoverProps}
       >
         {children}
       </a>
-      {showPreview && (
+      {isHovered && (
         <span className="absolute z-[200] top-full mt-2 left-0 rounded-xl overflow-hidden border border-zinc-700 shadow-2xl">
           <Image
             src={previewSrc}
